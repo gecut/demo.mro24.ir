@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "frontend-clean-architecture": {
+      "commit": "d778dde2a1e8d134a219b20f2155cd7c02c8310a",
+      "computedHash": "da5f1c9104f13d1789bbabc7d57a4f9b7247df9cf59f0621adf904ba31599c7e",
+      "skillPath": "skills/frontend-clean-architecture/SKILL.md",
+      "source": "ehsanmousavif/frontend-engineering-standards",
+      "sourceType": "github"
+    },
+    "responsive-design": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "3ff2c1acd7067b5fbd30dc370364054f7d470d26e288cf3d454fed457478cdc0",
+      "skillPath": "plugins/ui-design/skills/responsive-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

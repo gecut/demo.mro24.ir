@@ -1,0 +1,3 @@
+# /products -> /products/ is sent as a relative Location. The default absolute one
+# would point to plain http and drop the port, because TLS ends in front of this image.
+absolute_redirect off;

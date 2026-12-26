@@ -1,0 +1,11 @@
+# Only what `pnpm install` and `next build` read.
+**
+!package.json
+!pnpm-lock.yaml
+!next.config.ts
+!tsconfig.json
+!postcss.config.mjs
+!src/**
+!public/**
+!nginx/**
+**/.DS_Store

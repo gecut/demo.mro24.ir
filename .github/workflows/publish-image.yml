@@ -1,0 +1,96 @@
+name: Build and publish demo image
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: publish-image-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Image tags and labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+            type=sha
+            type=ref,event=pr
+
+      # The Dockerfile is the only build of the site. The image is loaded locally
+      # so that the exact image that passes the smoke test is the one pushed.
+      - name: Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: |
+            demo:test
+            ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test
+        run: |
+          docker run -d --name demo -p 8080:80 demo:test
+          trap 'docker logs demo' ERR
+          origin=http://127.0.0.1:8080
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors "$origin/server-info"
+
+          expect() {
+            actual=$(curl -sS -o /dev/null -w '%{http_code}' "$origin$2")
+            echo "$actual $2"
+            test "$actual" = "$1"
+          }
+          for path in / /products/ /products/tuna-in-oil-170g/ /articles/ /cart/ \
+            /checkout/ /dashboard/ /auth/ /contact/ /images/mro-logo.png; do
+            expect 200 "$path"
+          done
+          expect 301 /products
+          expect 404 /no-such-page/
+
+          asset=$(curl -fsS "$origin/" | grep -o '/_next/static/[^"\\]*\.js' | head -n 1)
+          expect 200 "$asset"
+
+          headers=$(curl -sSI "$origin/products" | tr -d '\r')
+          grep -ix 'location: /products/' <<< "$headers"
+          headers=$(curl -sSI "$origin/" | tr -d '\r')
+          test "$(grep -ic '^cache-control:' <<< "$headers")" = 1
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push
+        if: github.event_name != 'pull_request'
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          while IFS= read -r tag; do
+            docker push "$tag"
+          done <<< "$TAGS"
