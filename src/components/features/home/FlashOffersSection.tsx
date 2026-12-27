@@ -80,7 +80,7 @@ export function FlashOffersSection({ products }: FlashOffersSectionProps) {
 
             <Link
               href="/products?discount=true"
-              className="inline-flex min-h-11  items-center justify-center rounded-lg bg-secondary px-4 py-2.5 text-[11px] font-extrabold text-secondary-foreground transition-colors hover:bg-background hover:text-foreground sm:px-5 sm:text-xs"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-secondary px-4 text-[11px] font-extrabold text-secondary-foreground transition-colors hover:bg-background hover:text-foreground sm:px-5 sm:text-xs"
             >
               مشاهده همه تخفیف‌ها
             </Link>

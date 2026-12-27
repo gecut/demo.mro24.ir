@@ -2,8 +2,8 @@ import { Skeleton } from "@heroui/react";
 import { ProductCardSkeleton } from "@/components/ui/skeletons/ProductCardSkeleton";
 
 /**
- * Matches the home page layout: categories grid, flash offers banner,
- * store product shelf, and best-sellers section.
+ * Matches the home page layout: hero banner carousel, categories grid,
+ * flash offers banner, and store product shelf.
  */
 export function HomeSkeleton() {
   return (
@@ -12,6 +12,21 @@ export function HomeSkeleton() {
       aria-label="در حال بارگذاری صفحه اصلی"
       className="space-y-8 pb-6 md:space-y-12 lg:space-y-16"
     >
+      {/* بنر اصلی (هیروسکشن) */}
+      <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
+        <div className="relative aspect-[21/10] w-full overflow-hidden rounded-2xl sm:rounded-3xl">
+          <Skeleton className="h-full w-full rounded-none" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-2.5 flex items-center justify-center gap-1.5 sm:bottom-4"
+          >
+            <span className="h-1.5 w-5 rounded-full bg-background/70 sm:h-2 sm:w-7" />
+            <span className="h-1.5 w-1.5 rounded-full bg-background/40 sm:h-2 sm:w-2" />
+            <span className="h-1.5 w-1.5 rounded-full bg-background/40 sm:h-2 sm:w-2" />
+          </div>
+        </div>
+      </section>
+
       {/* دسته‌بندی‌ها */}
       <section className="mx-auto max-w-7xl space-y-4 px-4 sm:px-6">
         <Skeleton className="mx-auto h-6 w-36 rounded-lg sm:mx-0 sm:h-7" />

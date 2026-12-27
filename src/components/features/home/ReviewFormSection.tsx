@@ -82,7 +82,7 @@ export function ReviewFormSection({
     >
       <form
         onSubmit={handleSubmitReview}
-        className="space-y-4 rounded-3xl bg-default/60 p-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8 lg:space-y-0"
+        className="space-y-4 rounded-2xl bg-default/60 p-4 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6 lg:space-y-0"
       >
         <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:text-right lg:col-span-4 lg:flex-col lg:items-start lg:gap-4">
           <div className="space-y-1">

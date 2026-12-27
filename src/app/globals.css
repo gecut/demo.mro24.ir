@@ -159,6 +159,27 @@ html {
   border-radius: var(--radius-lg);
 }
 
+.input.bg-background {
+  --input-bg: var(--background);
+  --input-bg-hover: var(--background);
+  --input-bg-focus: var(--background);
+  background-color: var(--background);
+}
+
+.textarea.bg-background {
+  --textarea-bg: var(--background);
+  --textarea-bg-hover: var(--background);
+  --textarea-bg-focus: var(--background);
+  background-color: var(--background);
+}
+
+.input-group.bg-background {
+  --input-group-bg: var(--background);
+  --input-group-bg-hover: var(--background);
+  --input-group-bg-focus: var(--background);
+  background-color: var(--background);
+}
+
 .input:focus,
 .input[data-focused="true"],
 .textarea:focus,
@@ -167,6 +188,30 @@ html {
 .input-group[data-focus-within="true"] {
   outline: none;
   box-shadow: 0 0 0 2px var(--primary);
+}
+
+.input:-webkit-autofill:focus,
+.input:autofill:focus,
+.input[data-focused="true"]:-webkit-autofill,
+.input[data-focused="true"]:autofill {
+  box-shadow:
+    0 0 0 1000px var(--input-bg) inset,
+    0 0 0 2px var(--primary);
+  -webkit-box-shadow:
+    0 0 0 1000px var(--input-bg) inset,
+    0 0 0 2px var(--primary);
+}
+
+.textarea:-webkit-autofill:focus,
+.textarea:autofill:focus,
+.textarea[data-focused="true"]:-webkit-autofill,
+.textarea[data-focused="true"]:autofill {
+  box-shadow:
+    0 0 0 1000px var(--textarea-bg) inset,
+    0 0 0 2px var(--primary);
+  -webkit-box-shadow:
+    0 0 0 1000px var(--textarea-bg) inset,
+    0 0 0 2px var(--primary);
 }
 
 .input-otp__slot,
@@ -319,41 +364,15 @@ html {
   height: 2.25rem;
 }
 
-/* Comfortable button heights across both mobile & desktop */
-.button {
-  min-height: 2.875rem;
-  height: auto;
-  padding-block: 0.625rem;
-  border-radius: var(--radius-lg);
-}
-
-.button.button--sm {
-  min-height: 2.625rem;
-  height: auto;
-  padding-block: 0.5rem;
-}
-
-@media (max-width: 639px) {
-  .button {
-    min-height: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .button.button--sm {
-    min-height: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .button.button--lg {
-    min-height: 2.75rem;
-    height: 2.75rem;
-  }
-}
-
+/* Unified button height & border-radius across both mobile & desktop (ProductCard overrides locally) */
+.button,
+.button.button--sm,
+.button.button--md,
 .button.button--lg {
-  min-height: 3.25rem;
-  height: auto;
-  padding-block: 0.75rem;
+  min-height: 2.75rem;
+  height: 2.75rem;
+  padding-block: 0;
+  border-radius: var(--radius-lg);
 }
 
 .button.btn-stepper {

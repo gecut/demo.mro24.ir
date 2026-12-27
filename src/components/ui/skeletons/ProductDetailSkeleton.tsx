@@ -14,9 +14,9 @@ export function ProductDetailSkeleton() {
     >
       <Skeleton className="h-5 w-56 rounded-lg" />
 
-      <div className="grid grid-cols-1 gap-8 rounded-3xl bg-default/60 p-4 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 rounded-2xl bg-default/60 p-4 md:grid-cols-12">
         <div className="space-y-3 md:col-span-5">
-          <Skeleton className="aspect-[4/3] w-full rounded-[20px]" />
+          <Skeleton className="aspect-[4/3] w-full rounded-lg" />
           <div className="flex gap-2">
             {Array.from({ length: 3 }).map((_, index) => (
               <Skeleton key={index} className="h-16 w-20 rounded-lg" />
@@ -34,20 +34,20 @@ export function ProductDetailSkeleton() {
 
             <Skeleton className="h-8 w-4/5 rounded-lg" />
 
-            <div className="space-y-2 rounded-[20px] bg-background p-4">
+            <div className="space-y-2 rounded-lg bg-background p-4">
               <Skeleton className="h-4 w-28 rounded-lg" />
               <Skeleton className="h-3.5 w-full rounded-lg" />
               <Skeleton className="h-3.5 w-5/6 rounded-lg" />
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 rounded-[20px] bg-background p-3 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2.5 rounded-lg bg-background p-3 sm:grid-cols-3">
               <Skeleton className="h-16 w-full rounded-[8px]" />
               <Skeleton className="h-16 w-full rounded-[8px]" />
               <Skeleton className="col-span-2 h-16 w-full rounded-[8px] sm:col-span-1" />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-background p-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-background p-3">
             <Skeleton className="h-7 w-32 rounded-lg" />
             <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-3">
               <Skeleton className="h-11 w-28 rounded-[8px] sm:w-36" />
@@ -59,7 +59,7 @@ export function ProductDetailSkeleton() {
       </div>
 
       {/* نظرات مشتریان */}
-      <section className="space-y-4 rounded-3xl bg-default/60 p-6">
+      <section className="space-y-4 rounded-2xl bg-default/60 p-4">
         <Skeleton className="h-6 w-36 rounded-lg" />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {Array.from({ length: 2 }).map((_, index) => (

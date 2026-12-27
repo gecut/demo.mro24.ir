@@ -308,7 +308,7 @@ export function LiveSearchBar({
                 <button
                   type="button"
                   onClick={handleViewAllResults}
-                  className="flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[16px] bg-default/50 px-3 py-2 text-xs font-extrabold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                  className="flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-default/50 px-3 text-xs font-extrabold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
                   <span>
                     مشاهده همه نتایج ({formatNumber(matchedProducts.length)}{" "}
@@ -329,7 +329,7 @@ export function LiveSearchBar({
               <Link
                 href="/products"
                 onClick={handleSelectProduct}
-                className="mt-1 inline-flex items-center gap-1 rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="mt-1 inline-flex h-11 items-center gap-1 rounded-lg bg-primary px-4 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 <span>مشاهده همه محصولات</span>
                 <AltArrowLeftIcon size={13} />

@@ -69,7 +69,7 @@ export function CartView({ suggestedProducts }: CartViewProps) {
   if (cartItems.length === 0) {
     return (
       <div className="w-full space-y-8">
-        <div className="flex w-full flex-col items-center justify-center gap-4 rounded-3xl bg-default/60 p-6">
+        <div className="flex w-full flex-col items-center justify-center gap-4 rounded-2xl bg-default/60 p-4 sm:p-6">
           <p className="text-base font-extrabold text-foreground">
             سبد خرید شما خالی است
           </p>
@@ -78,7 +78,7 @@ export function CartView({ suggestedProducts }: CartViewProps) {
           </p>
           <Link
             href="/products"
-            className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover sm:h-auto sm:py-3"
+            className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             مشاهده محصولات فروشگاه
           </Link>
@@ -149,13 +149,14 @@ export function CartView({ suggestedProducts }: CartViewProps) {
                     variant="danger"
                     aria-label={`حذف ${item.product.title} از سبد خرید`}
                     onPress={() => removeFromCart(item.product.id, variant.id)}
-                    className="size-11! min-h-11! min-w-11! aspect-square shrink-0 rounded-[8px]! p-0! sm:size-9! sm:min-h-9! sm:min-w-9!"
+                    className="size-11! min-h-11! min-w-11! aspect-square shrink-0 rounded-lg! p-0!"
                   >
                     <TrashBinTrashIcon size={17} />
                   </Button>
 
                   <QuantityCounter
                     ariaLabel={`تعداد ${item.product.title}`}
+                    size="md"
                     minValue={0}
                     maxValue={maxOrderQty}
                     step={variant.sellingUnit.step}
@@ -163,7 +164,7 @@ export function CartView({ suggestedProducts }: CartViewProps) {
                     onChange={(val) =>
                       setCartQuantity(item.product.id, val, variant.id)
                     }
-                    className="min-w-0 flex-1 rounded-[8px]"
+                    className="min-w-0 flex-1 rounded-lg"
                   />
                 </div>
               </div>
@@ -171,7 +172,7 @@ export function CartView({ suggestedProducts }: CartViewProps) {
           })}
         </div>
 
-        <aside className="h-fit space-y-4 rounded-3xl bg-default/60 p-6 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+        <aside className="h-fit space-y-4 rounded-2xl bg-default/60 p-4 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <h2 className="text-lg font-black text-foreground">خلاصه سبد خرید</h2>
 
           <div className="space-y-2.5 text-sm">
@@ -196,7 +197,7 @@ export function CartView({ suggestedProducts }: CartViewProps) {
             variant="primary"
             isDisabled={cartItems.length === 0 || isVerifyingSession}
             onPress={handleConfirmCart}
-            className="h-11! min-h-11! w-full rounded-lg text-sm font-bold sm:min-h-12!"
+            className="w-full rounded-lg text-sm font-bold"
           >
             {isVerifyingSession
               ? "در حال بررسی..."

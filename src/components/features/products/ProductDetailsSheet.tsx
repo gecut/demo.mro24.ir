@@ -75,7 +75,7 @@ function ProductDetailsSheetBody({
 
   const footer = (
     <div className="flex flex-col items-stretch gap-2.5">
-      <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-[20px] bg-primary/5 px-3.5 py-2.5 sm:rounded-lg sm:px-4 sm:py-3">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg bg-primary/5 px-3.5 py-2.5 sm:px-4 sm:py-3">
         <Link
           href={`/products/${product.slug}`}
           onClick={onClose}
@@ -111,7 +111,7 @@ function ProductDetailsSheetBody({
                 type="button"
                 disabled={!available}
                 onClick={() => setSelectedVariantId(variant.id)}
-                className={`min-h-9 cursor-pointer rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors ${
+                className={`h-11 cursor-pointer rounded-lg px-3 text-[11px] font-bold transition-colors ${
                   isSelected
                     ? "bg-primary text-primary-foreground"
                     : available
@@ -134,7 +134,7 @@ function ProductDetailsSheetBody({
             onChange={() => toggleStockAlert(product.id)}
             offLabel="موجود شد خبر بده!"
             onLabel="خبرت می‌کنیم!"
-            size="md"
+            size="lg"
             radius={12}
             badge={false}
             background="var(--surface-secondary)"
@@ -155,7 +155,7 @@ function ProductDetailsSheetBody({
             }
             tone="secondary"
             size="md"
-            className="min-w-0 flex-1"
+            className="min-w-0 flex-1 rounded-lg"
           />
         ) : (
           <Button
@@ -168,7 +168,7 @@ function ProductDetailsSheetBody({
                 selectedVariant.id,
               )
             }
-            className="h-11! min-h-11! min-w-0 flex-1 rounded-lg bg-primary px-5 text-xs font-bold text-primary-foreground hover:bg-primary/90 sm:text-sm"
+            className="min-w-0 flex-1 rounded-lg bg-primary px-5 text-xs font-bold text-primary-foreground hover:bg-primary/90 sm:text-sm"
           >
             <ShopIcon size={16} />
             افزودن به سبد خرید
@@ -196,7 +196,7 @@ function ProductDetailsSheetBody({
         {/* چیدمان ستونی وسط‌چین در موبایل و دسکتاپ */}
         <div className="flex w-full flex-col items-center gap-3">
           <div className="flex w-full flex-col items-center space-y-2">
-            <div className="relative h-52 w-full overflow-hidden rounded-[20px] bg-primary/5 sm:h-60 sm:rounded-lg">
+            <div className="relative h-52 w-full overflow-hidden rounded-lg bg-primary/5 sm:h-60">
               <Image
                 src={selectedImage}
                 alt={product.title}
@@ -245,25 +245,25 @@ function ProductDetailsSheetBody({
           </div>
 
           <div className="grid w-full grid-cols-2 gap-2 text-center text-[11px] sm:gap-2.5 sm:text-xs">
-            <div className="rounded-[20px] bg-primary/5 p-2.5 sm:rounded-lg">
+            <div className="rounded-lg bg-primary/5 p-2.5">
               <p className="text-[10px] text-muted sm:text-[11px]">دسته‌بندی</p>
               <p className="mt-0.5 truncate font-extrabold text-foreground">
                 {product.categories.map((c) => c.name).join(" ، ")}
               </p>
             </div>
-            <div className="rounded-[20px] bg-primary/5 p-2.5 sm:rounded-lg">
+            <div className="rounded-lg bg-primary/5 p-2.5">
               <p className="text-[10px] text-muted sm:text-[11px]">برند</p>
               <p className="mt-0.5 truncate font-extrabold text-primary">
                 {product.brand.name}
               </p>
             </div>
-            <div className="rounded-[20px] bg-primary/5 p-2.5 sm:rounded-lg">
+            <div className="rounded-lg bg-primary/5 p-2.5">
               <p className="text-[10px] text-muted sm:text-[11px]">حجم / وزن</p>
               <p className="mt-0.5 truncate font-extrabold text-foreground">
                 {selectedVariant.label}
               </p>
             </div>
-            <div className="rounded-[20px] bg-primary/5 p-2.5 sm:rounded-lg">
+            <div className="rounded-lg bg-primary/5 p-2.5">
               <p className="text-[10px] text-muted sm:text-[11px]">موجودی</p>
               <p className="mt-0.5 truncate font-extrabold text-foreground">
                 {isAvailable
@@ -279,7 +279,7 @@ function ProductDetailsSheetBody({
         </div>
 
         {product.shortDescription || product.description ? (
-          <div className="w-full space-y-1 rounded-[20px] bg-primary/5 p-3 text-center sm:rounded-lg">
+          <div className="w-full space-y-1 rounded-lg bg-primary/5 p-3 text-center">
             {product.shortDescription ? (
               <p className="line-clamp-1 text-xs font-bold text-primary">
                 {product.shortDescription}

@@ -23,9 +23,9 @@ export default function ContactPage() {
         subtitle="راه‌های ارتباطی، نشانی شعبه مرکزی و فرم ارتباط با پشتیبانی"
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        <div className="flex flex-col gap-6 lg:col-span-5">
-          <div className="space-y-4 rounded-3xl bg-default/60 p-6">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
+        <div className="flex flex-col gap-4 lg:col-span-5">
+          <div className="space-y-4 rounded-2xl bg-default/60 p-4">
             <h2 className="text-lg font-black text-foreground">اطلاعات تماس</h2>
             <div className="space-y-3 text-sm text-muted">
               <p>
@@ -49,7 +49,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="relative flex flex-1 flex-col justify-between gap-4 overflow-hidden rounded-3xl bg-primary p-6 text-right text-primary-foreground">
+          <div className="relative flex flex-1 flex-col justify-between gap-4 overflow-hidden rounded-2xl bg-primary p-4 text-right text-primary-foreground">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-15"
@@ -74,15 +74,13 @@ export default function ContactPage() {
             <div className="relative z-10 pt-1">
               <Link
                 href="/products"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-background px-4 py-2 text-xs font-extrabold text-primary transition-colors hover:bg-surface"
+                className="w-full flex text-center h-11 items-center gap-2 justify-center rounded-lg bg-background px-4 text-xs font-extrabold text-primary transition-colors hover:bg-surface"
               >
-                <span>مشاهده محصولات و خرید</span>
-                <AltArrowLeftIcon size={15} />
+                مشاهده محصولات و خرید <AltArrowLeftIcon size={15} />
               </Link>
             </div>
           </div>
         </div>
-
         <div className="flex lg:col-span-7">
           <ContactForm />
         </div>

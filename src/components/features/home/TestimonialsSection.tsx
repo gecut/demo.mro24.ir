@@ -27,12 +27,12 @@ function ReviewCard({ review }: { review: CustomerReview }) {
   return (
     <article
       dir="rtl"
-      className="flex w-[290px] shrink-0 flex-col justify-between gap-4 rounded-3xl bg-default/60 p-5 sm:w-[340px] lg:w-[380px] lg:p-6"
+      className="flex w-[290px] shrink-0 flex-col justify-between gap-4 rounded-2xl bg-default/60 p-4 sm:w-[340px] lg:w-[380px]"
     >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <RatingStars rating={review.rating} />
-          <span className="rounded-[16px] bg-background px-2.5 py-1 text-[11px] font-bold text-muted lg:rounded-lg">
+          <span className="rounded-lg bg-background px-2.5 py-1 text-[11px] font-bold text-muted">
             {review.date}
           </span>
         </div>
@@ -44,7 +44,7 @@ function ReviewCard({ review }: { review: CustomerReview }) {
 
       <div className="flex items-center justify-between gap-2 pt-1">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-[16px] bg-primary text-primary-foreground lg:rounded-lg">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <UserRoundedIcon size={16} />
           </span>
           <div>
@@ -55,9 +55,9 @@ function ReviewCard({ review }: { review: CustomerReview }) {
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-[16px] bg-primary/10 px-2 py-1 text-[10px] font-extrabold text-primary lg:rounded-lg">
+        <span className="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2 py-1 text-[10px] font-extrabold text-primary">
           <VerifiedCheckIcon size={13} />
-          خریدار تأییدشده
+          مشتری تأییدشده
         </span>
       </div>
     </article>

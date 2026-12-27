@@ -381,7 +381,7 @@ export function ProductsCatalogClient({
                   setSelectedBrand(brand.slug);
                   setCurrentPage(1);
                 }}
-                className={`min-h-11 w-full rounded-lg px-3.5 py-2.5 text-center text-xs font-bold lg:min-h-10 lg:w-auto lg:py-2 ${getTwoColumnLastSpanClass(
+                className={`h-11 w-full rounded-lg px-3.5 text-center text-xs font-bold lg:w-auto ${getTwoColumnLastSpanClass(
                   index,
                   brandFilterItems.length,
                 )} ${
@@ -582,8 +582,8 @@ export function ProductsCatalogClient({
         }}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <aside className="hidden h-fit rounded-3xl bg-default/60 p-6 lg:sticky lg:top-24 lg:col-span-3 lg:block lg:self-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <aside className="hidden h-fit rounded-2xl bg-default/60 p-4 lg:sticky lg:top-24 lg:col-span-3 lg:block lg:self-start">
           {filterPanelContent}
         </aside>
 

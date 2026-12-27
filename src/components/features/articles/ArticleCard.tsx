@@ -75,7 +75,7 @@ export function ArticleCard({
         <div className="flex shrink-0 items-center justify-end gap-2">
           <Link
             href={articleHref}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-[8px] bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <span>مطالعه مقاله</span>
             <AltArrowLeftIcon size={14} />

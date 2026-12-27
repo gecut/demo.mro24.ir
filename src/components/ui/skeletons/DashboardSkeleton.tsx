@@ -29,36 +29,36 @@ export function DashboardSkeleton() {
       </div>
 
       {/* دو کارت آمار کنار هم */}
-      <div className="flex items-stretch gap-3 sm:gap-4">
-        <div className="flex flex-1 flex-col items-center gap-2.5 rounded-3xl bg-default/60 p-5 sm:p-6">
+      <div className="flex items-stretch gap-3">
+        <div className="flex flex-1 flex-col items-center gap-2.5 rounded-2xl bg-default/60 p-4">
           <Skeleton className="h-4 w-24 rounded-lg" />
           <Skeleton className="h-8 w-28 rounded-lg" />
         </div>
-        <div className="flex flex-1 flex-col items-center gap-2.5 rounded-3xl bg-default/60 p-5 sm:p-6">
+        <div className="flex flex-1 flex-col items-center gap-2.5 rounded-2xl bg-default/60 p-4">
           <Skeleton className="h-4 w-28 rounded-lg" />
           <Skeleton className="h-8 w-24 rounded-lg" />
         </div>
       </div>
 
       {/* خلاصه سفارش‌ها و آدرس‌های ثبت‌شده */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="space-y-3 rounded-3xl bg-default/60 p-5 sm:p-6">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="space-y-4 rounded-2xl bg-default/60 p-4">
           <Skeleton className="h-5 w-40 rounded-lg" />
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-16 w-full rounded-[16px] sm:rounded-lg" />
+              <Skeleton key={index} className="h-16 w-full rounded-lg" />
             ))}
           </div>
         </div>
 
-        <div className="space-y-3 rounded-3xl bg-default/60 p-5 sm:p-6">
+        <div className="space-y-4 rounded-2xl bg-default/60 p-4">
           <div className="flex items-center justify-between gap-3">
             <Skeleton className="h-5 w-44 rounded-lg" />
             <Skeleton className="h-9 w-28 rounded-lg" />
           </div>
           <div className="space-y-3">
             {Array.from({ length: 2 }).map((_, index) => (
-              <Skeleton key={index} className="h-24 w-full rounded-[16px] sm:rounded-lg" />
+              <Skeleton key={index} className="h-24 w-full rounded-lg" />
             ))}
           </div>
         </div>

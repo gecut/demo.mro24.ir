@@ -11,7 +11,7 @@ interface ArticleDetailClientProps {
 
 export function ArticleDetailClient({ article }: ArticleDetailClientProps) {
   return (
-    <article className="space-y-6 rounded-3xl bg-default/60 p-6">
+    <article className="space-y-4 rounded-2xl bg-default/60 p-4">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-lg bg-primary px-3 py-1 font-bold text-primary-foreground">
           {article.category}

@@ -23,7 +23,7 @@ export function SectionHeading({
       {actionHref && actionLabel ? (
         <Link
           href={actionHref}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-default/60 px-4 py-2.5 text-[11px] font-bold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground sm:px-5 sm:text-sm"
+          className="inline-flex h-11 items-center justify-center rounded-lg bg-default/60 px-4 text-[11px] font-bold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground sm:px-5 sm:text-sm"
         >
           {actionLabel}
         </Link>

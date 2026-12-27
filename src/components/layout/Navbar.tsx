@@ -527,7 +527,7 @@ export function Navbar({ products }: NavbarProps) {
               <Link
                 href="/dashboard"
                 onClick={() => handleLocationOpenChange(false)}
-                className="flex min-h-10 w-full items-center justify-center rounded-lg bg-default/40 px-4 py-2 text-xs font-bold text-foreground transition-colors hover:bg-default/60"
+                className="flex h-11 w-full items-center justify-center rounded-lg bg-default/40 px-4 text-xs font-bold text-foreground transition-colors hover:bg-default/60"
               >
                 مدیریت آدرس‌ها در داشبورد
               </Link>
@@ -609,7 +609,8 @@ export function Navbar({ products }: NavbarProps) {
           </div>
         ) : addresses.length === 0 ? (
           <div className="rounded-xl bg-default/60 p-4 text-xs leading-relaxed text-muted">
-            هنوز آدرسی ثبت نکرده‌اید. می‌توانید از دکمه زیر آدرس جدید اضافه کنید.
+            هنوز آدرسی ثبت نکرده‌اید. می‌توانید از دکمه زیر آدرس جدید اضافه
+            کنید.
           </div>
         ) : (
           <div className="space-y-2">
@@ -628,7 +629,7 @@ export function Navbar({ products }: NavbarProps) {
                   }}
                   className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg p-3 text-right transition-colors ${
                     isActive
-                      ? "bg-primary text-primary-foreground"
+                      ? "border border-primary primary-foreground"
                       : "bg-default/60 text-foreground hover:bg-default/30"
                   }`}
                 >
@@ -638,7 +639,7 @@ export function Navbar({ products }: NavbarProps) {
                     </p>
                     <p
                       className={`line-clamp-1 text-[11px] ${
-                        isActive ? "text-primary-foreground/85" : "text-muted"
+                        isActive ? "text-primary" : "text-muted"
                       }`}
                     >
                       {addr.fullAddress}

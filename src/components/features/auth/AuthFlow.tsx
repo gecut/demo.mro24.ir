@@ -531,7 +531,7 @@ export function AuthFlow({
       variant="ghost"
       isDisabled={isBusy}
       onPress={() => dispatch({ type: "EDIT_PHONE" })}
-      className="h-auto! min-h-9! rounded-lg px-3 py-1.5 text-xs font-extrabold text-foreground hover:bg-surface"
+      className="rounded-lg px-3 text-xs font-extrabold text-foreground hover:bg-surface"
     >
       تغییر شماره موبایل
     </Button>
@@ -617,7 +617,7 @@ export function AuthFlow({
             size="lg"
             variant="primary"
             isDisabled={isBusy}
-            className="w-full rounded-xl text-sm font-black"
+            className="w-full rounded-lg text-sm font-black"
           >
             {requestOtpMutation.isPending
               ? "در حال ارسال کد..."
@@ -631,7 +631,7 @@ export function AuthFlow({
               variant="ghost"
               isDisabled={isBusy}
               onPress={handleSwitchToPasswordFromPhone}
-              className="h-auto! min-h-9! rounded-lg px-3 py-1.5 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
+              className="rounded-lg px-3 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
             >
               ورود با رمز عبور
             </Button>
@@ -689,7 +689,7 @@ export function AuthFlow({
             size="lg"
             variant="primary"
             isDisabled={state.otp.length < OTP_LENGTH || isBusy}
-            className="w-full rounded-xl text-sm font-black"
+            className="w-full rounded-lg text-sm font-black"
           >
             {verifyOtpMutation.isPending || verifyResetOtpMutation.isPending
               ? "در حال بررسی کد..."
@@ -718,7 +718,7 @@ export function AuthFlow({
                     true,
                   )
                 }
-                className="h-auto! min-h-9! rounded-lg px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary/10"
+                className="rounded-lg px-3 text-xs font-bold text-primary hover:bg-primary/10"
               >
                 ارسال مجدد کد تایید
               </Button>
@@ -731,7 +731,7 @@ export function AuthFlow({
                 variant="ghost"
                 isDisabled={isBusy}
                 onPress={() => dispatch({ type: "ENTER_PASSWORD" })}
-                className="h-auto! min-h-9! rounded-lg px-3 py-1.5 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
+                className="rounded-lg px-3 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
               >
                 ورود با رمز عبور
               </Button>
@@ -744,7 +744,7 @@ export function AuthFlow({
                 variant="ghost"
                 isDisabled={isBusy}
                 onPress={() => dispatch({ type: "ENTER_PASSWORD" })}
-                className="h-auto! min-h-9! rounded-lg px-3 py-1.5 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
+                className="rounded-lg px-3 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
               >
                 بازگشت به ورود با رمز عبور
               </Button>
@@ -792,7 +792,7 @@ export function AuthFlow({
             size="lg"
             variant="primary"
             isDisabled={isBusy || !state.password.trim()}
-            className="w-full rounded-xl text-sm font-black"
+            className="w-full rounded-lg text-sm font-black"
           >
             {passwordLoginMutation.isPending ? "در حال ورود..." : "ورود"}
           </Button>
@@ -805,7 +805,7 @@ export function AuthFlow({
                 variant="ghost"
                 isDisabled={isBusy}
                 onPress={() => void sendOtp("login")}
-                className="h-auto! min-h-9! rounded-lg px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-primary/10"
+                className="rounded-lg px-2.5 text-xs font-bold text-primary hover:bg-primary/10"
               >
                 ورود با کد یکبارمصرف
               </Button>
@@ -816,7 +816,7 @@ export function AuthFlow({
                 variant="ghost"
                 isDisabled={isBusy}
                 onPress={() => void sendOtp("reset-password")}
-                className="h-auto! min-h-9! rounded-lg px-2.5 py-1.5 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
+                className="rounded-lg px-2.5 text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
               >
                 فراموشی رمز عبور
               </Button>
@@ -890,7 +890,7 @@ export function AuthFlow({
             size="lg"
             variant="primary"
             isDisabled={isBusy}
-            className="w-full rounded-xl text-sm font-black"
+            className="w-full rounded-lg text-sm font-black"
           >
             {resetPasswordMutation.isPending
               ? "در حال ذخیره رمز..."
@@ -964,7 +964,7 @@ export function AuthFlow({
             size="lg"
             variant="primary"
             isDisabled={isBusy}
-            className="w-full rounded-xl text-sm font-black"
+            className="w-full rounded-lg text-sm font-black"
           >
             {setPasswordMutation.isPending
               ? "در حال ذخیره..."
@@ -978,7 +978,7 @@ export function AuthFlow({
             variant="ghost"
             isDisabled={isBusy}
             onPress={handleSkipOptionalPassword}
-            className="h-auto! min-h-10! w-full rounded-xl text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
+            className="w-full rounded-lg text-xs font-bold text-muted hover:bg-surface hover:text-foreground"
           >
             رد کردن و ادامه
           </Button>

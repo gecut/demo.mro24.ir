@@ -240,7 +240,7 @@ export function ArticlesCatalogClient({
                             setSelectedCategory(option.value);
                             setCurrentPage(1);
                           }}
-                          className={`min-h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3.5 py-2 text-right text-xs font-bold transition-colors ${
+                          className={`h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3.5 text-right text-xs font-bold transition-colors ${
                             isActive
                               ? "bg-primary text-primary-foreground"
                               : "bg-background text-foreground hover:bg-default/30"
@@ -265,7 +265,7 @@ export function ArticlesCatalogClient({
                         setSelectedCategory(option.value);
                         setCurrentPage(1);
                       }}
-                      className={`min-h-10 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3.5 py-2 text-center text-xs font-bold transition-colors ${
+                      className={`h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3.5 text-center text-xs font-bold transition-colors ${
                         isActive
                           ? "bg-primary text-primary-foreground"
                           : "bg-background text-foreground hover:bg-default/30"

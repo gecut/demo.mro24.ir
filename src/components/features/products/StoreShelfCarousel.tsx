@@ -31,7 +31,7 @@ export function StoreShelfCarousel({
 
         <Link
           href={`/products?category=${category.slug}`}
-          className="inline-flex min-h-9 items-center justify-center rounded-lg bg-default/60 px-3 py-1.5 text-[11px] font-bold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground sm:px-4 sm:text-xs"
+          className="inline-flex h-11 items-center justify-center rounded-lg bg-default/60 px-3 text-[11px] font-bold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground sm:px-4 sm:text-xs"
         >
           مشاهده همه
         </Link>

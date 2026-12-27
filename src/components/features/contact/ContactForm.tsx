@@ -48,14 +48,14 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-full w-full flex-col justify-between gap-4 rounded-3xl bg-default/60 p-6"
+      className="flex h-full w-full flex-col justify-between gap-4 rounded-2xl bg-default/60 p-4"
     >
       <div className="space-y-4">
         <h2 className="text-lg font-black text-foreground">
           ارسال پیام به پشتیبانی مستر اُ
         </h2>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextField name="contact-name" className="w-full space-y-1.5">
             <Label className="text-xs font-bold text-foreground">
               نام و نام خانوادگی

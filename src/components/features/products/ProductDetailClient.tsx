@@ -60,9 +60,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-8 rounded-3xl bg-default/60 p-4 md:grid-cols-12">
+    <div className="grid grid-cols-1 gap-6 rounded-2xl bg-default/60 p-4 md:grid-cols-12">
       <div className="space-y-3 md:col-span-5">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-default/30">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-default/30">
           <Image
             src={selectedImage}
             alt={product.title}
@@ -151,7 +151,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           </h1>
 
           {product.shortDescription || product.description ? (
-            <div className="space-y-1.5 rounded-[20px] bg-background p-4">
+            <div className="space-y-1.5 rounded-lg bg-background p-4">
               <p className="text-xs font-extrabold text-foreground">
                 توضیحات محصول
               </p>
@@ -183,7 +183,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                       type="button"
                       disabled={!available}
                       onClick={() => handleSelectVariant(variant.id)}
-                      className={`min-h-11 rounded-lg px-4 py-2 text-xs font-bold transition-colors sm:min-h-10 ${
+                      className={`h-11 rounded-lg px-4 text-xs font-bold transition-colors ${
                         isSelected
                           ? "bg-primary text-primary-foreground"
                           : available
@@ -199,7 +199,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             </div>
           ) : null}
 
-          <div className="grid grid-cols-2 gap-2.5 rounded-[20px] bg-background p-3 text-xs sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2.5 rounded-lg bg-background p-3 text-xs sm:grid-cols-3">
             <div className="rounded-[8px] bg-default/30 p-3">
               <p className="text-[11px] text-muted">برند</p>
               <p className="mt-1 font-extrabold text-primary">
@@ -227,7 +227,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-background p-3">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-background p-3">
           <div className="flex flex-wrap items-baseline gap-3">
             {selectedVariant.pricing.basePrice >
             selectedVariant.pricing.salePrice ? (
@@ -249,7 +249,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 offLabel="موجود شد خبر بده!"
                 onLabel="خبرت می‌کنیم!"
                 size="lg"
-                radius={8}
+                radius={12}
                 badge={false}
                 background="var(--surface-secondary)"
                 color="var(--foreground)"
@@ -269,7 +269,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 }
                 tone="secondary"
                 size="md"
-                className="min-w-0 flex-1 rounded-[8px] sm:w-44 sm:flex-initial"
+                className="min-w-0 flex-1 rounded-lg sm:w-44 sm:flex-initial"
               />
             ) : (
               <Button
@@ -282,7 +282,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                     selectedVariant.id,
                   )
                 }
-                className="h-11! min-h-11! min-w-0 flex-1 gap-1.5 rounded-[8px]! bg-primary px-4 text-xs font-bold text-primary-foreground hover:bg-primary/90 sm:flex-initial sm:gap-2 sm:px-7 sm:text-sm"
+                className="min-w-0 flex-1 gap-1.5 rounded-lg bg-primary px-4 text-xs font-bold text-primary-foreground hover:bg-primary/90 sm:flex-initial sm:gap-2 sm:px-7 sm:text-sm"
               >
                 <ShopIcon size={16} />
                 افزودن به سبد خرید
@@ -296,7 +296,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               showCount={false}
               size={18}
               mobileSize={18}
-              corner={8}
+              corner={12}
               pillColor="var(--surface)"
               idleColor="var(--muted)"
               likedColor="#ef4444"

@@ -19,44 +19,44 @@ export function CheckoutSkeleton() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
-          <section className="space-y-5 rounded-3xl bg-default/60 p-5">
+        <div className="space-y-4 lg:col-span-8">
+          <section className="space-y-4 rounded-2xl bg-default/60 p-4">
             <div className="space-y-3">
               <Skeleton className="h-5 w-28 rounded-lg" />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <Skeleton className="h-12 w-full rounded-[16px]" />
-                <Skeleton className="h-12 w-full rounded-[16px]" />
+                <Skeleton className="h-12 w-full rounded-lg" />
+                <Skeleton className="h-12 w-full rounded-lg" />
               </div>
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <Skeleton className="h-5 w-36 rounded-lg" />
-                <Skeleton className="h-10 w-32 rounded-[16px]" />
+                <Skeleton className="h-10 w-32 rounded-lg" />
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <Skeleton className="h-24 w-full rounded-[16px]" />
-                <Skeleton className="h-24 w-full rounded-[16px]" />
+                <Skeleton className="h-24 w-full rounded-lg" />
+                <Skeleton className="h-24 w-full rounded-lg" />
               </div>
             </div>
           </section>
 
-          <section className="space-y-3 rounded-3xl bg-default/60 p-5">
+          <section className="space-y-3 rounded-2xl bg-default/60 p-4">
             <Skeleton className="h-5 w-32 rounded-lg" />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Skeleton className="h-28 w-full rounded-[16px]" />
-              <Skeleton className="h-28 w-full rounded-[16px]" />
-              <Skeleton className="h-28 w-full rounded-[16px]" />
+              <Skeleton className="h-28 w-full rounded-lg" />
+              <Skeleton className="h-28 w-full rounded-lg" />
+              <Skeleton className="h-28 w-full rounded-lg" />
             </div>
           </section>
 
-          <section className="space-y-3 rounded-3xl bg-default/60 p-5">
+          <section className="space-y-3 rounded-2xl bg-default/60 p-4">
             <Skeleton className="h-5 w-40 rounded-lg" />
-            <Skeleton className="h-24 w-full rounded-[16px]" />
+            <Skeleton className="h-24 w-full rounded-lg" />
           </section>
         </div>
 
-        <aside className="h-fit space-y-5 rounded-3xl bg-default/60 p-6 lg:col-span-4">
+        <aside className="h-fit space-y-4 rounded-2xl bg-default/60 p-4 lg:col-span-4">
           <Skeleton className="h-6 w-28 rounded-lg" />
           <div className="space-y-2">
             {Array.from({ length: 3 }).map((_, index) => (

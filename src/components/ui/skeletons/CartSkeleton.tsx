@@ -42,7 +42,7 @@ export function CartSkeleton() {
           ))}
         </div>
 
-        <aside className="h-fit space-y-4 rounded-3xl bg-default/60 p-6 lg:col-span-4">
+        <aside className="h-fit space-y-4 rounded-2xl bg-default/60 p-4 lg:col-span-4">
           <Skeleton className="h-6 w-32 rounded-lg" />
           <div className="space-y-3">
             <div className="flex justify-between">

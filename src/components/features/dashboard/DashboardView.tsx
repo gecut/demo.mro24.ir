@@ -19,12 +19,11 @@ import {
   HeartIcon,
   MapPointAddIcon,
   MapPointIcon,
-  Pen2Icon,
   StarIcon as StarLinearIcon,
-  TrashBinTrashIcon,
   UserRoundedIcon,
   WidgetIcon,
 } from "@solar-icons/react/linear";
+import { AddressList } from "@/components/features/address/AddressList";
 import { AddressMapPicker } from "@/components/features/address/AddressMapPicker";
 import { ProductCard } from "@/components/features/products/ProductCard";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -66,12 +65,12 @@ type OrderFilter = "all" | "confirmed" | "unconfirmed" | OrderStatus;
 const DASHBOARD_TABS = [
   {
     id: "overview",
-    label: "شماتیک کلی",
+    label: "نمای کلی",
     icon: <WidgetIcon size={16} className="shrink-0" />,
   },
   {
     id: "orders",
-    label: "سفارشات انجام شده",
+    label: "سفارشات",
     icon: <Bag4Icon size={16} className="shrink-0" />,
   },
   {
@@ -86,7 +85,7 @@ const DASHBOARD_TABS = [
   },
   {
     id: "profile",
-    label: "پروفایل کاربر",
+    label: "پروفایل",
     icon: <UserRoundedIcon size={16} className="shrink-0" />,
   },
 ] as const;
@@ -368,9 +367,9 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
         <div className="w-full">
           {/* ۱- شماتیک کلی */}
           <Tabs.Panel id="overview" className="mt-0 min-w-0 w-full p-0">
-            <div className="space-y-6">
-              <div className="flex items-stretch gap-3 text-center sm:gap-4">
-                <div className="flex-1 rounded-3xl bg-secondary p-5 text-secondary-foreground sm:p-6">
+            <div className="space-y-4">
+              <div className="flex items-stretch gap-3 text-center">
+                <div className="flex-1 rounded-2xl bg-secondary p-4 text-secondary-foreground">
                   <p className="text-[11px] font-bold text-surface-tertiary sm:text-xs">
                     کل سفارش‌ها
                   </p>
@@ -378,7 +377,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                     {formatNumber(orders.length)} سفارش
                   </p>
                 </div>
-                <div className="flex-1 rounded-3xl bg-default/60 p-5 sm:p-6">
+                <div className="flex-1 rounded-2xl bg-default/60 p-4">
                   <p className="text-[11px] font-bold text-muted sm:text-xs">
                     آدرس‌های ثبت‌شده
                   </p>
@@ -388,17 +387,17 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <div className="space-y-3 rounded-3xl bg-default/60 p-5 sm:p-6">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 text-center">
+                <div className="space-y-4 rounded-2xl bg-default/60 p-4">
                   <h2 className="text-base font-extrabold text-foreground">
                     خلاصه آخرین سفارش‌ها
                   </h2>
                   {recentConfirmedOrders.length > 0 ? (
-                    <div className="space-y-2.5">
+                    <div className="space-y-3">
                       {recentConfirmedOrders.slice(0, 3).map((order) => (
                         <div
                           key={order.id}
-                          className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-background p-4 text-xs sm:rounded-lg"
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-background p-4 text-xs"
                         >
                           <div>
                             <p className="font-extrabold text-foreground">
@@ -426,10 +425,10 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                   )}
                 </div>
 
-                <div className="rounded-3xl bg-default/60 p-5 sm:p-6">
+                <div className="space-y-4 rounded-2xl bg-default/60 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-base font-extrabold text-foreground">
-                      آدرس‌های تحویل ثبت‌شده
+                      آدرس‌های ثبت‌شده
                     </h2>
                     <Button
                       size="sm"
@@ -441,7 +440,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                       مدیریت آدرس‌ها
                     </Button>
                   </div>
-                  <div className="grid grid-cols-1 gap-3.5">
+                  <div className="grid grid-cols-1 gap-3">
                     {addresses.map((address) => {
                       const isSelected = address.id === selectedAddress?.id;
                       return (
@@ -450,7 +449,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                           type="button"
                           onClick={() => handleSelectAddress(address)}
                           aria-pressed={isSelected}
-                          className={`w-full cursor-pointer space-y-1.5 rounded-[16px] bg-background p-4 text-right transition-all duration-300 ease-out sm:rounded-lg ${
+                          className={`w-full cursor-pointer space-y-1.5 rounded-lg bg-background p-4 text-right transition-all duration-300 ease-out ${
                             isSelected
                               ? "scale-[1.008] ring-2 ring-primary"
                               : "hover:bg-background/80"
@@ -511,7 +510,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                   return (
                     <div
                       key={order.id}
-                      className="flex flex-col rounded-3xl bg-default/60 p-6"
+                      className="flex flex-col rounded-2xl bg-default/60 p-4"
                     >
                       <div className="space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -535,9 +534,6 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
 
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
                           <span>روش ارسال: {order.shippingMethod}</span>
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground">
-                            مبلغ کل: <Price amount={order.totalAmount} />
-                          </span>
                         </div>
                       </div>
 
@@ -564,20 +560,22 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                               {order.items.map((item) => (
                                 <div
                                   key={`${item.productId}-${item.variantId}`}
-                                  className="flex items-baseline gap-2 text-muted"
+                                  className="flex min-w-0 items-start gap-1.5 text-muted"
                                 >
-                                  <span className="shrink-0 text-foreground">
+                                  <span className="min-w-0 leading-relaxed text-foreground">
                                     {item.title}
                                     {item.variantLabel
                                       ? ` (${item.variantLabel})`
                                       : ""}{" "}
-                                    × {formatNumber(item.quantity)}
+                                    <span className="whitespace-nowrap">
+                                      × {formatNumber(item.quantity)}
+                                    </span>
                                   </span>
                                   <span
                                     aria-hidden="true"
-                                    className="mb-1 min-w-4 flex-1 border-b border-dotted border-zinc-300"
+                                    className="mt-3.5 min-w-0 flex-1 border-b border-dotted border-zinc-300"
                                   />
-                                  <span className="shrink-0 font-bold text-foreground">
+                                  <span className="shrink-0 whitespace-nowrap leading-relaxed font-bold text-foreground">
                                     <Price
                                       amount={Math.round(
                                         item.unitPrice * item.quantity,
@@ -587,13 +585,15 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                                 </div>
                               ))}
 
-                              <div className="flex items-baseline gap-2 text-muted">
-                                <span className="shrink-0">هزینه ارسال</span>
+                              <div className="flex min-w-0 items-end gap-1.5 text-muted">
+                                <span className="min-w-0 leading-relaxed">
+                                  هزینه ارسال
+                                </span>
                                 <span
                                   aria-hidden="true"
-                                  className="mb-1 min-w-4 flex-1 border-b border-dotted border-zinc-300"
+                                  className="mb-1.5 min-w-0 flex-1 border-b border-dotted border-zinc-300"
                                 />
-                                <span className="shrink-0 font-semibold text-foreground">
+                                <span className="shrink-0 whitespace-nowrap font-semibold text-foreground">
                                   {order.shippingCost === 0 ? (
                                     "رایگان"
                                   ) : (
@@ -607,15 +607,15 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                               آدرس تحویل: {order.addressSummary}
                             </p>
 
-                            <div className="flex items-baseline gap-2 border-t border-dashed border-zinc-300 pt-2.5">
-                              <span className="shrink-0 font-extrabold text-foreground">
+                            <div className="flex min-w-0 items-end gap-1.5 border-t border-dashed border-zinc-300 pt-2.5">
+                              <span className="min-w-0 font-extrabold leading-relaxed text-foreground">
                                 جمع کل فاکتور
                               </span>
                               <span
                                 aria-hidden="true"
-                                className="mb-1 min-w-4 flex-1 border-b border-dotted border-zinc-300"
+                                className="mb-1.5 min-w-0 flex-1 border-b border-dotted border-zinc-300"
                               />
-                              <span className="shrink-0 text-sm font-black text-primary">
+                              <span className="shrink-0 whitespace-nowrap text-sm font-black text-primary">
                                 <Price amount={order.totalAmount} />
                               </span>
                             </div>
@@ -681,7 +681,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                         <Button
                           fullWidth
                           size="sm"
-                          variant={isExpanded ? "primary" : "tertiary"}
+                          variant={isExpanded ? "danger" : "tertiary"}
                           onPress={() => toggleOrderDetails(order.id)}
                           className={`w-full rounded-lg px-3 py-1.5 text-xs font-bold ${
                             isExpanded ? "" : "bg-background text-foreground"
@@ -693,7 +693,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                         <Button
                           fullWidth
                           size="sm"
-                          variant="secondary"
+                          variant="primary"
                           onPress={() => openOrderReviewSheet(order)}
                           className="w-full rounded-lg px-3 py-1.5 text-xs font-bold"
                         >
@@ -708,8 +708,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
             </div>
           </Tabs.Panel>
 
-          {/* ۳- علاقه‌مندی‌ها */}
-          <Tabs.Panel id="wishlist" className="mt-0 min-w-0 w-full p-0">
+          <Tabs.Panel id="wishlist" className="mt-0 min-w-0 w-full p-4">
             {wishlistProducts.length > 0 ? (
               <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {wishlistProducts.map((product) => (
@@ -721,11 +720,11 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                 ))}
               </div>
             ) : (
-              <div className="space-y-3 rounded-2xl bg-default/60 p-8 text-right text-sm text-muted">
+              <div className="space-y-3 rounded-2xl bg-default/60 p-8 text-center text-sm text-muted">
                 <p>فهرست علاقه‌مندی‌های شما خالی است.</p>
                 <Link
                   href="/products"
-                  className="inline-block rounded-lg bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
+                  className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
                 >
                   مشاهده محصولات فروشگاه
                 </Link>
@@ -735,7 +734,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
 
           {/* ۴- آدرس‌های من */}
           <Tabs.Panel id="addresses" className="mt-0 min-w-0 w-full p-0">
-            <div className="space-y-4 rounded-3xl bg-default/60 p-4">
+            <div className="space-y-4 rounded-2xl bg-default/60 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1 ">
                   <h2 className="text-lg font-black text-foreground">
@@ -756,88 +755,19 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                 </Button>
               </div>
 
-              {addresses.length > 0 ? (
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {addresses.map((address) => {
-                    const isSelected = address.id === selectedAddress?.id;
-                    return (
-                      <div
-                        key={address.id}
-                        role="button"
-                        tabIndex={0}
-                        aria-pressed={isSelected}
-                        onClick={() => handleSelectAddress(address)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            handleSelectAddress(address);
-                          }
-                        }}
-                        className={`flex cursor-pointer flex-col justify-between gap-4 rounded-[20px] bg-background p-3 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                          isSelected
-                            ? "scale-[1.008] ring-2 ring-primary"
-                            : "hover:bg-background/80"
-                        }`}
-                      >
-                        <div className="space-y-1.5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <span className="text-sm font-extrabold text-foreground">
-                                {address.title}
-                              </span>
-                              <Chip
-                                size="sm"
-                                color="default"
-                                className="rounded-[8px] bg-default/30 px-2 py-0.5 text-xs font-bold text-foreground"
-                              >
-                                {address.city}
-                              </Chip>
-                            </div>
-                          </div>
-                          <p className="text-xs leading-relaxed text-muted">
-                            {address.fullAddress}
-                          </p>
-                        </div>
-
-                        <div
-                          className="grid w-full grid-cols-2 gap-2"
-                          onClick={(e) => e.stopPropagation()}
-                          onKeyDown={(e) => e.stopPropagation()}
-                        >
-                          <Button
-                            size="sm"
-                            variant="tertiary"
-                            onPress={() => startEditAddress(address)}
-                            className="w-full rounded-[8px]! px-3 py-1.5 text-xs font-bold text-foreground"
-                          >
-                            <Pen2Icon size={14} />
-                            ویرایش
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="danger"
-                            onPress={() => deleteAddress(address.id)}
-                            className="w-full rounded-[8px]! px-3 py-1.5 text-xs font-bold"
-                          >
-                            <TrashBinTrashIcon size={14} />
-                            حذف
-                          </Button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="rounded-[20px] bg-background p-8 text-right text-sm text-muted">
-                  هنوز آدرسی ثبت نشده است.
-                </div>
-              )}
+              <AddressList
+                addresses={addresses}
+                selectedAddressId={selectedAddress?.id}
+                onSelect={handleSelectAddress}
+                onEdit={startEditAddress}
+                onDelete={deleteAddress}
+              />
             </div>
           </Tabs.Panel>
 
           {/* ۵- پروفایل کاربر */}
           <Tabs.Panel id="profile" className="mt-0 min-w-0 w-full p-0">
-            <div className="space-y-4 rounded-3xl bg-default/60 p-6">
+            <div className="space-y-4 rounded-2xl bg-default/60 p-4">
               <h2 className="text-lg font-black text-foreground">
                 اطلاعات پروفایل
               </h2>
@@ -894,11 +824,11 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                 </TextField>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex w-full flex-col gap-2 md:ms-auto md:w-1/2 md:flex-row">
                 <Button
                   variant="primary"
                   onPress={handleSaveProfile}
-                  className="w-full rounded-lg px-5 py-2.5 text-sm font-bold sm:w-auto"
+                  className="w-full rounded-lg px-4 text-sm font-bold md:flex-1"
                 >
                   ذخیره تغییرات پروفایل
                 </Button>
@@ -907,14 +837,14 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                   variant="danger"
                   isDisabled={isLoggingOut}
                   onPress={() => void logout()}
-                  className="w-full rounded-lg px-5 py-2.5 text-sm font-bold sm:w-auto"
+                  className="w-full rounded-lg bg-red-700 px-4 text-sm font-bold md:flex-1"
                 >
                   {isLoggingOut ? "در حال خروج..." : "خروج از حساب کاربری"}
                 </Button>
               </div>
             </div>
 
-            <div className="mt-4 space-y-4 rounded-3xl bg-default/60 p-6">
+            <div className="mt-4 space-y-4 rounded-2xl bg-default/60 p-4">
               <h2 className="text-lg font-black text-foreground">
                 {authUser?.hasPassword
                   ? "تغییر رمز عبور"
@@ -933,6 +863,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                       type="password"
                       dir="ltr"
                       variant="secondary"
+                      autoComplete="current-password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       className="w-full rounded-lg bg-background px-4 text-left text-sm text-foreground"
@@ -951,6 +882,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                     type="password"
                     dir="ltr"
                     variant="secondary"
+                    autoComplete="new-password"
                     placeholder="حداقل ۶ کاراکتر"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
@@ -963,7 +895,7 @@ export function DashboardView({ allProducts }: DashboardViewProps) {
                 variant="secondary"
                 isDisabled={setPasswordMutation.isPending}
                 onPress={handleSavePassword}
-                className="w-full rounded-lg px-5 py-2.5 text-sm font-bold sm:w-auto"
+                className="w-full bg-primary text-background rounded-lg px-5 py-2.5 text-sm font-bold sm:w-auto"
               >
                 {setPasswordMutation.isPending
                   ? "در حال ذخیره..."

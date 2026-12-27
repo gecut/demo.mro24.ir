@@ -93,9 +93,7 @@ export function AddressMapPicker({
         if ((error as Error).name === "AbortError") return;
         toast.danger("دریافت آدرس از نقشه ناموفق بود", {
           description:
-            error instanceof Error
-              ? error.message
-              : "لطفاً دوباره تلاش کنید.",
+            error instanceof Error ? error.message : "لطفاً دوباره تلاش کنید.",
         });
       } finally {
         if (abortRef.current === controller) {
@@ -136,9 +134,7 @@ export function AddressMapPicker({
         if (error instanceof Error && error.name === "AbortError") return;
         toast.danger("دریافت آدرس از نقشه ناموفق بود", {
           description:
-            error instanceof Error
-              ? error.message
-              : "لطفاً دوباره تلاش کنید.",
+            error instanceof Error ? error.message : "لطفاً دوباره تلاش کنید.",
         });
       })
       .finally(() => {
@@ -260,12 +256,6 @@ export function AddressMapPicker({
             {resolvedAddress || "نقشه را جابه‌جا یا لمس کنید"}
           </p>
         </div>
-        <span
-          dir="ltr"
-          className="shrink-0 rounded-lg bg-default/40 px-2 py-1 text-[10px] font-bold text-muted tabular-nums"
-        >
-          {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
-        </span>
       </div>
     </div>
   );

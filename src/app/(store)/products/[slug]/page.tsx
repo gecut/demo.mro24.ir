@@ -51,13 +51,13 @@ export default async function ProductDetailsPage({
 
         <ProductDetailClient product={product} />
 
-        <section className="space-y-4 rounded-3xl bg-default/60 p-6">
+        <section className="space-y-4 rounded-2xl bg-default/60 p-4">
           <SectionHeading
             title="نظرات مشتریان"
             subtitle="دیدگاه خریداران درباره کیفیت و تازگی این محصول"
           />
           {reviews.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {reviews.map((review) => (
                 <div
                   key={review.id}

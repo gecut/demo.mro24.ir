@@ -42,16 +42,16 @@ export function FaqSection({ items }: FaqSectionProps) {
 
       <Accordion
         variant="surface"
-        className="w-full space-y-3 rounded-3xl bg-default p-4 sm:p-6 lg:col-span-8"
+        className="w-full space-y-3 rounded-2xl bg-default p-4 lg:col-span-8"
       >
         {items.map((item, index) => (
           <Accordion.Item
             key={item.id}
             id={item.id}
-            className="rounded-[20px] bg-background px-2 ring-0! shadow-none! outline-none! after:hidden hover:bg-background! data-[hovered=true]:bg-background! sm:rounded-lg"
+            className="rounded-lg bg-background px-2 ring-0! shadow-none! outline-none! after:hidden hover:bg-background! data-[hovered=true]:bg-background!"
           >
             <Accordion.Heading>
-              <Accordion.Trigger className="gap-3.5 rounded-[20px]! bg-transparent! px-3.5 py-5 font-bold text-foreground shadow-none! outline-none! ring-0! transition-none! hover:bg-transparent! hover:opacity-100! data-[hovered=true]:bg-transparent! data-[focus-visible=true]:shadow-none! data-[focus-visible=true]:outline-none! data-[focus-visible=true]:ring-0! sm:gap-4 sm:rounded-lg! sm:px-5 sm:py-6">
+              <Accordion.Trigger className="gap-3.5 rounded-lg! bg-transparent! px-3.5 py-4 font-bold text-foreground shadow-none! outline-none! ring-0! transition-none! hover:bg-transparent! hover:opacity-100! data-[hovered=true]:bg-transparent! data-[focus-visible=true]:shadow-none! data-[focus-visible=true]:outline-none! data-[focus-visible=true]:ring-0! sm:gap-4 sm:px-5 sm:py-5">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground sm:size-11">
                   {FAQ_ICONS[index % FAQ_ICONS.length]}
                 </span>

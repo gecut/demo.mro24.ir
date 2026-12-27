@@ -11,6 +11,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useQueryClient } from '@tanstack/react-query'
 import { I18nProvider, Toast, toast } from '@heroui/react'
 import { AuthModal } from '@/components/features/auth/AuthModal'
+import { WishlistRemoveModal } from '@/components/features/products/WishlistRemoveModal'
 import { PRODUCTS } from '@/data/products'
 import {
   clearAuthenticatedCaches,
@@ -130,6 +131,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [activeProductSheet, setActiveProductSheet] = useState<Product | null>(
     null,
   )
+  const [pendingWishlistRemoveId, setPendingWishlistRemoveId] = useState<
+    string | null
+  >(null)
   const [authModalState, setAuthModalState] = useState<{
     isOpen: boolean
     options: AuthModalOptions | null
@@ -793,6 +797,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
 
       const exists = wishlistIds.includes(productId)
+      if (exists) {
+        setPendingWishlistRemoveId(productId)
+        return
+      }
+
       toggleWishlistMutation.mutate(productId, {
         onError: (error) => {
           handleSessionExpiredError(error, {
@@ -801,11 +810,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           })
         },
       })
-      if (exists) {
-        toast.info('از فهرست علاقه‌مندی‌ها حذف شد')
-      } else {
-        toast.success('به فهرست علاقه‌مندی‌ها اضافه شد')
-      }
+      toast.success('به فهرست علاقه‌مندی‌ها اضافه شد')
     },
     [
       handleSessionExpiredError,
@@ -815,6 +820,29 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       wishlistIds,
     ],
   )
+
+  const handleConfirmWishlistRemove = useCallback(() => {
+    if (!pendingWishlistRemoveId) return
+    const targetId = pendingWishlistRemoveId
+    setPendingWishlistRemoveId(null)
+    toggleWishlistMutation.mutate(targetId, {
+      onError: (error) => {
+        handleSessionExpiredError(error, {
+          reason:
+            'نشست شما منقضی شده است. برای تغییر علاقه‌مندی‌ها دوباره وارد شوید.',
+        })
+      },
+    })
+    toast.info('از فهرست علاقه‌مندی‌ها حذف شد')
+  }, [
+    handleSessionExpiredError,
+    pendingWishlistRemoveId,
+    toggleWishlistMutation,
+  ])
+
+  const pendingWishlistRemoveProduct = pendingWishlistRemoveId
+    ? (productMap.get(pendingWishlistRemoveId) ?? null)
+    : null
 
   const toggleStockAlert = useCallback(
     (productId: string) => {
@@ -1033,6 +1061,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           options={authModalState.options}
           onClose={closeAuthModal}
           onAuthenticated={handleModalAuthenticated}
+        />
+        <WishlistRemoveModal
+          isOpen={Boolean(pendingWishlistRemoveId)}
+          product={pendingWishlistRemoveProduct}
+          onCancel={() => setPendingWishlistRemoveId(null)}
+          onConfirm={handleConfirmWishlistRemove}
         />
       </StoreContext.Provider>
     </I18nProvider>

@@ -3,6 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  ClockCircleIcon,
+  LetterIcon,
+  MapPointIcon,
+  PhoneRoundedIcon,
+  SmartphoneIcon,
+} from "@solar-icons/react/linear";
 
 const HIDDEN_FOOTER_PATHS = ["/cart", "/checkout"];
 
@@ -42,9 +49,8 @@ export function Footer() {
               هایپرمارکت مستر اُ
             </span>
           </Link>
-          <p className="text-xs leading-relaxed text-white/75">
-            فروشگاه اینترنتی هایپرمارکتی تک‌فروشنده با عرضه مستقیم اقلام تازه،
-            ارسال سریع در زنجیره سرد و پیگیری شفاف سفارش‌ها.
+          <p className="text-xs font-bold leading-relaxed text-white">
+            تمامی حقوق برای فروشگاه اینترنتی مستر اُ محفوظ است.
           </p>
         </div>
 
@@ -83,73 +89,82 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="flex flex-col items-center space-y-3 sm:items-start">
-          <h3 className="text-sm font-extrabold text-white">خدمات مشتریان</h3>
-          <ul className="space-y-2.5 text-xs font-medium text-white/75">
-            <li>
-              <Link href="/cart" className="transition-colors hover:text-white">
-                سبد خرید
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/checkout"
-                className="transition-colors hover:text-white"
-              >
-                تسویه‌حساب
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/dashboard"
-                className="transition-colors hover:text-white"
-              >
-                داشبورد کاربری و پیگیری سفارش
-              </Link>
-            </li>
-            <li>
-              <Link href="/auth" className="transition-colors hover:text-white">
-                ورود با شماره موبایل
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div className="flex flex-col items-center space-y-3 sm:items-start">
+        <div className="flex flex-col items-center space-y-3 text-center sm:items-start sm:text-right">
           <h3 className="text-sm font-extrabold text-white">اطلاعات تماس</h3>
-          <ul className="space-y-2.5 text-xs text-white/75">
-            <li>
-              تلفن ثابت:{" "}
-              <a
-                href="tel:38489999"
-                dir="ltr"
-                className="inline-block tabular-nums transition-colors hover:text-white"
-              >
-                ۳۸۴۸۹۹۹۹
-              </a>
+          <ul className="flex flex-col items-center space-y-2.5 text-xs text-white/75 sm:items-start">
+            <li className="flex items-start justify-center gap-2 sm:justify-start">
+              <PhoneRoundedIcon
+                size={16}
+                className="mt-0.5 hidden shrink-0 text-primary md:block"
+              />
+              <span>
+                تلفن ثابت:{" "}
+                <a
+                  href="tel:38489999"
+                  dir="ltr"
+                  className="inline-block tabular-nums transition-colors hover:text-white"
+                >
+                  ۳۸۴۸۹۹۹۹
+                </a>
+              </span>
             </li>
-            <li>
-              تلفن همراه:{" "}
-              <a
-                href="tel:09152058999"
-                dir="ltr"
-                className="inline-block tabular-nums transition-colors hover:text-white"
-              >
-                ۰۹۱۵۲۰۵۸۹۹۹
-              </a>
+            <li className="flex items-start justify-center gap-2 sm:justify-start">
+              <SmartphoneIcon
+                size={16}
+                className="mt-0.5 hidden shrink-0 text-primary md:block"
+              />
+              <span>
+                تلفن همراه:{" "}
+                <a
+                  href="tel:09152058999"
+                  dir="ltr"
+                  className="inline-block tabular-nums transition-colors hover:text-white"
+                >
+                  ۰۹۱۵۲۰۵۸۹۹۹
+                </a>
+              </span>
             </li>
-            <li>ساعات پاسخگویی: همه‌روزه ۸ تا ۲۲</li>
-            <li>ایمیل: support@mr-o.ir</li>
-            <li>نشانی: تهران، سعادت‌آباد، بلوار دریا، پلاک ۲۴</li>
+            <li className="flex items-start justify-center gap-2 sm:justify-start">
+              <ClockCircleIcon
+                size={16}
+                className="mt-0.5 hidden shrink-0 text-primary md:block"
+              />
+              <span>ساعات پاسخگویی: همه‌روزه ۸ تا ۲۲</span>
+            </li>
+            <li className="flex items-start justify-center gap-2 sm:justify-start">
+              <LetterIcon
+                size={16}
+                className="mt-0.5 hidden shrink-0 text-primary md:block"
+              />
+              <span>
+                ایمیل:{" "}
+                <a
+                  href="mailto:support@mr-o.ir"
+                  className="transition-colors hover:text-white"
+                >
+                  support@mr-o.ir
+                </a>
+              </span>
+            </li>
+            <li className="flex items-start justify-center gap-2 sm:justify-start">
+              <MapPointIcon
+                size={16}
+                className="mt-0.5 hidden shrink-0 text-primary md:block"
+              />
+              <span>نشانی: تهران، سعادت‌آباد، بلوار دریا، پلاک ۲۴</span>
+            </li>
           </ul>
         </div>
-      </div>
 
-      <div className="bg-black py-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center text-xs text-white sm:flex-row sm:px-6 sm:text-right">
-          <span className="font-bold">
-            تمامی حقوق برای فروشگاه اینترنتی مستر اُ محفوظ است.
-          </span>
+        <div className="flex flex-col items-center space-y-3 text-center sm:items-start sm:text-right">
+          <h3 className="text-sm font-extrabold text-white">درباره مستر اُ</h3>
+          <p className="text-center text-xs leading-relaxed text-white/75">
+            فروشگاه اینترنتی هایپرمارکتی تک‌فروشنده با عرضه مستقیم اقلام تازه،
+            ارسال سریع در زنجیره سرد و پیگیری شفاف سفارش‌ها.
+            <br />
+            تأمین روزانه لبنیات، میوه دست‌چین و کالاهای اساسی با تضمین کیفیت،
+            بسته‌بندی استاندارد و پشتیبانی پاسخ‌گو در تمام روزهای هفته.
+          </p>
         </div>
       </div>
     </footer>

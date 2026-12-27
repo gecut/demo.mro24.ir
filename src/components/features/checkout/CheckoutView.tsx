@@ -18,6 +18,7 @@ import {
   NotesIcon,
   ShopIcon,
 } from "@solar-icons/react/linear";
+import { AddressList } from "@/components/features/address/AddressList";
 import { AddressMapPicker } from "@/components/features/address/AddressMapPicker";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Price } from "@/components/ui/Price";
@@ -36,6 +37,7 @@ import {
 import { formatNumber } from "@/lib/format";
 import { formatIranPhone } from "@/lib/phone";
 import { getCartLineKey, getVariantById } from "@/lib/product";
+import type { Address } from "@/types/user";
 
 function ShippingMethodIcon({ methodId }: { methodId: string }) {
   if (methodId === "ship-express") return <BoltIcon size={18} />;
@@ -58,6 +60,8 @@ export function CheckoutView() {
     selectedAddress,
     setSelectedAddressId,
     addAddress,
+    updateAddress,
+    deleteAddress,
     placeOrder,
     isPlacingOrder,
   } = useStore();
@@ -69,7 +73,8 @@ export function CheckoutView() {
     getServerCheckoutDraftSnapshot,
   );
 
-  const [showNewAddress, setShowNewAddress] = useState(false);
+  const [isAddressSheetOpen, setIsAddressSheetOpen] = useState(false);
+  const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newCity, setNewCity] = useState("");
   const [newFullAddress, setNewFullAddress] = useState("");
@@ -116,25 +121,70 @@ export function CheckoutView() {
     }
   };
 
-  const handleAddAddress = () => {
+  const openNewAddressSheet = () => {
+    setEditingAddressId(null);
+    setNewTitle("");
+    setNewCity("");
+    setNewFullAddress("");
+    setIsAddressSheetOpen(true);
+  };
+
+  const startEditAddress = (address: Address) => {
+    setEditingAddressId(address.id);
+    setNewTitle(address.title);
+    setNewCity(address.city);
+    setNewFullAddress(address.fullAddress);
+    setIsAddressSheetOpen(true);
+  };
+
+  const handleSelectAddress = (address: Address) => {
+    if (address.id === selectedAddress?.id) return;
+    setSelectedAddressId(address.id);
+    toast.info("آدرس تحویل انتخاب شد", {
+      description: `${address.title} — ${address.city}`,
+    });
+  };
+
+  const handleAddressSheetOpenChange = (open: boolean) => {
+    setIsAddressSheetOpen(open);
+    if (!open) {
+      setEditingAddressId(null);
+    }
+  };
+
+  const handleSaveAddress = () => {
     if (!newCity.trim() || !newFullAddress.trim()) {
       toast.warning("لطفاً شهر و نشانی کامل را وارد کنید.");
       return;
     }
 
-    addAddress({
-      title: newTitle.trim() || "آدرس جدید",
-      recipientName: effectiveRecipientName || "کاربر مستر اُ",
-      phone: profile.phone,
-      city: newCity.trim(),
-      postalCode: "1111111111",
-      fullAddress: newFullAddress.trim(),
-      isDefault: addresses.length === 0,
-    });
+    if (editingAddressId) {
+      const target = addresses.find((a) => a.id === editingAddressId);
+      if (target) {
+        updateAddress({
+          ...target,
+          title: newTitle.trim() || target.title,
+          city: newCity.trim(),
+          fullAddress: newFullAddress.trim(),
+        });
+      }
+      setEditingAddressId(null);
+    } else {
+      addAddress({
+        title: newTitle.trim() || "آدرس جدید",
+        recipientName: effectiveRecipientName || "کاربر مستر اُ",
+        phone: profile.phone,
+        city: newCity.trim(),
+        postalCode: "1111111111",
+        fullAddress: newFullAddress.trim(),
+        isDefault: addresses.length === 0,
+      });
+    }
+
     setNewTitle("");
     setNewCity("");
     setNewFullAddress("");
-    setShowNewAddress(false);
+    setIsAddressSheetOpen(false);
   };
 
   /**
@@ -251,26 +301,26 @@ export function CheckoutView() {
 
   if (createdOrderNumber) {
     return (
-      <div className="space-y-4 rounded-3xl bg-default/60 p-6 text-right">
+      <div className="flex flex-col items-center space-y-4 rounded-2xl bg-default/60 p-4 text-center sm:p-6">
         <span className="inline-block rounded-lg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground">
           سفارش ثبت شد
         </span>
-        <h2 className="text-xl font-black text-foreground">
-          سفارش شما با شماره {createdOrderNumber} با موفقیت ثبت گردید
+        <h2 className="text-lg font-black text-foreground sm:text-xl">
+          سفارش شما با شماره {createdOrderNumber} با موفقیت ثبت شد
         </h2>
-        <p className="text-xs text-muted">
+        <p className="text-xs leading-relaxed text-muted">
           سفارش شما به بخش «سفارشات انجام شده» در داشبورد کاربری اضافه شد.
         </p>
-        <div className="flex flex-wrap justify-start gap-3 pt-2">
+        <div className="grid w-full max-w-md grid-cols-2 gap-2.5 pt-2 sm:gap-3">
           <Link
             href="/dashboard"
-            className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary-hover sm:h-auto sm:py-3"
+            className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-primary px-3 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary-hover sm:px-6 sm:text-sm"
           >
             مشاهده در داشبورد
           </Link>
           <Link
             href="/products"
-            className="inline-flex h-11 items-center justify-center rounded-lg bg-background px-6 text-sm font-bold text-foreground hover:bg-default/30 sm:h-auto sm:py-3"
+            className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-foreground px-3 text-xs font-bold text-background transition-colors sm:px-6 sm:text-sm"
           >
             بازگشت به فروشگاه
           </Link>
@@ -283,12 +333,9 @@ export function CheckoutView() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="space-y-6 lg:col-span-8">
         {step === "payment" ? (
-          <section className="space-y-5 rounded-3xl bg-default/60 p-5">
+          <section className="space-y-4 rounded-2xl bg-default/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="space-y-1">
-                <span className="inline-block rounded-lg bg-primary px-3 py-1 text-[11px] font-bold text-primary-foreground">
-                  مرحله نهایی پرداخت
-                </span>
                 <h2 className="text-base font-extrabold text-foreground">
                   بررسی نهایی و تایید پرداخت
                 </h2>
@@ -297,20 +344,20 @@ export function CheckoutView() {
                 size="sm"
                 variant="tertiary"
                 onPress={() => updateCheckoutDraft({ step: "details" })}
-                className="rounded-lg bg-background px-3.5 py-2 text-xs font-bold text-foreground"
+                className="rounded-lg bg-primary px-3.5 py-2 text-xs font-bold text-background"
               >
-                ویرایش اطلاعات ارسال
+                ویرایش اطلاعات
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
-              <div className="rounded-[16px] bg-background p-3.5">
+            <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-2">
+              <div className="flex flex-col rounded-lg bg-background p-3.5">
                 <span className="text-muted">نام تحویل‌گیرنده: </span>
                 <span className="font-bold text-foreground">
                   {effectiveRecipientName || "تکمیل نشده"}
                 </span>
               </div>
-              <div className="rounded-[16px] bg-background p-3.5">
+              <div className="rounded-lg bg-background p-3.5">
                 <span className="text-muted">شماره تماس: </span>
                 <span
                   dir="ltr"
@@ -319,13 +366,13 @@ export function CheckoutView() {
                   {formatIranPhone(profile.phone)}
                 </span>
               </div>
-              <div className="rounded-[16px] bg-background p-3.5 sm:col-span-2">
+              <div className="rounded-lg bg-background p-3.5 sm:col-span-2">
                 <span className="text-muted">آدرس تحویل: </span>
                 <span className="font-bold text-foreground">
                   {effectiveAddressSummary || "آدرسی انتخاب نشده است"}
                 </span>
               </div>
-              <div className="rounded-[16px] bg-background p-3.5 sm:col-span-2">
+              <div className="rounded-lg bg-background p-3.5 sm:col-span-2">
                 <span className="text-muted">روش ارسال: </span>
                 <span className="font-bold text-foreground">
                   {selectedShipping.title}
@@ -348,20 +395,20 @@ export function CheckoutView() {
                   onChange={(e) =>
                     updateCheckoutDraft({ guestRecipientName: e.target.value })
                   }
-                  className="w-full rounded-[16px]! bg-background px-4 text-sm text-foreground"
+                  className="w-full rounded-lg bg-background px-4 text-sm text-foreground"
                 />
               </TextField>
             ) : null}
 
             {!effectiveAddressSummary ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-background p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-background p-4">
                 <p className="text-xs font-bold text-muted">
                   برای تکمیل سفارش، ابتدا آدرس تحویل خود را ثبت کنید.
                 </p>
                 <Button
                   size="sm"
                   variant="primary"
-                  onPress={() => setShowNewAddress(true)}
+                  onPress={openNewAddressSheet}
                   className="rounded-lg px-3.5 py-2 text-xs font-bold"
                 >
                   <MapPointAddIcon size={16} />
@@ -372,7 +419,7 @@ export function CheckoutView() {
           </section>
         ) : (
           <>
-            <section className="space-y-5 rounded-3xl bg-default/60 p-5">
+            <section className="space-y-5 rounded-2xl bg-default/60 p-4">
               <div className="space-y-3">
                 <h2 className="text-base font-extrabold text-foreground">
                   اطلاعات کاربر
@@ -380,13 +427,13 @@ export function CheckoutView() {
 
                 {profile.fullName.trim() ? (
                   <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
-                    <div className="rounded-[16px] bg-background p-3.5">
+                    <div className="rounded-lg bg-background p-3.5">
                       <span className="text-muted">نام تحویل‌گیرنده: </span>
                       <span className="font-bold text-foreground">
                         {profile.fullName}
                       </span>
                     </div>
-                    <div className="rounded-[16px] bg-background p-3.5">
+                    <div className="rounded-lg bg-background p-3.5">
                       <span className="text-muted">شماره تماس: </span>
                       <span
                         dir="ltr"
@@ -414,14 +461,14 @@ export function CheckoutView() {
                             guestRecipientName: e.target.value,
                           })
                         }
-                        className="w-full rounded-[16px]! bg-background px-4 text-sm text-foreground"
+                        className="w-full rounded-lg bg-background px-4 text-sm text-foreground"
                       />
                     </TextField>
-                    <div className="flex flex-col justify-center rounded-[16px] bg-background p-3.5">
+                    <div className="flex flex-col justify-center rounded-lg bg-background p-3.5">
                       <span className="text-muted">شماره موبایل تاییدشده</span>
                       <span
                         dir="ltr"
-                        className="mt-1 inline-block text-right font-bold text-foreground tabular-nums"
+                        className="mt-1 inline-block text-center font-bold text-foreground tabular-nums"
                       >
                         {formatIranPhone(profile.phone)}
                       </span>
@@ -438,7 +485,7 @@ export function CheckoutView() {
                   <Button
                     size="sm"
                     variant="primary"
-                    onPress={() => setShowNewAddress(true)}
+                    onPress={openNewAddressSheet}
                     className="rounded-lg px-3.5 py-2 text-xs font-bold"
                   >
                     <MapPointAddIcon size={16} />
@@ -446,52 +493,17 @@ export function CheckoutView() {
                   </Button>
                 </div>
 
-                {addresses.length > 0 ? (
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {addresses.map((address) => {
-                      const isSelected = address.id === selectedAddress?.id;
-                      return (
-                        <button
-                          key={address.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedAddressId(address.id);
-                            toast.info("آدرس تحویل انتخاب شد", {
-                              description: `${address.title} — ${address.city}`,
-                            });
-                          }}
-                          className={`rounded-[16px] p-4 text-right transition-colors ${
-                            isSelected
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-background text-foreground hover:bg-default/30"
-                          }`}
-                        >
-                          <p className="text-xs font-extrabold">
-                            {address.title} — {address.city}
-                          </p>
-                          <p
-                            className={`mt-1 text-[11px] ${
-                              isSelected
-                                ? "text-surface-secondary"
-                                : "text-muted"
-                            }`}
-                          >
-                            {address.fullAddress}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="rounded-[16px] bg-background p-4 text-xs text-muted">
-                    هنوز آدرسی ثبت نکرده‌اید. برای ادامه، یک آدرس تحویل ثبت
-                    کنید.
-                  </div>
-                )}
+                <AddressList
+                  addresses={addresses}
+                  selectedAddressId={selectedAddress?.id}
+                  onSelect={handleSelectAddress}
+                  onEdit={startEditAddress}
+                  onDelete={deleteAddress}
+                />
               </div>
             </section>
 
-            <section className="space-y-3 rounded-3xl bg-default/60 p-5">
+            <section className="space-y-3 rounded-2xl bg-default/60 p-4">
               <h2 className="text-base font-extrabold text-foreground">
                 انتخاب روش ارسال
               </h2>
@@ -505,10 +517,10 @@ export function CheckoutView() {
                       onClick={() =>
                         updateCheckoutDraft({ selectedShippingId: method.id })
                       }
-                      className={`flex flex-col justify-between gap-3 rounded-[16px] p-4 text-right transition-colors ${
+                      className={`flex flex-col justify-between gap-3 rounded-lg p-4 text-center transition-colors duration-300 ${
                         isSelected
                           ? "bg-secondary text-secondary-foreground"
-                          : "bg-background text-foreground hover:bg-default/30"
+                          : "bg-background text-foreground"
                       }`}
                     >
                       <div className="space-y-2">
@@ -555,9 +567,9 @@ export function CheckoutView() {
               </div>
             </section>
 
-            <section className="space-y-3 rounded-3xl bg-default/60 p-5">
+            <section className="space-y-4 rounded-2xl bg-default/60 p-4">
               <div className="flex items-center gap-2">
-                <span className="flex size-8 items-center justify-center rounded-[16px] bg-primary text-primary-foreground">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <NotesIcon size={16} />
                 </span>
                 <h2 className="text-base font-extrabold text-foreground">
@@ -577,7 +589,7 @@ export function CheckoutView() {
                   onChange={(e) =>
                     updateCheckoutDraft({ orderNotes: e.target.value })
                   }
-                  className="w-full rounded-[16px]! bg-background px-4 py-3 text-sm text-foreground placeholder:text-field-placeholder"
+                  className="w-full rounded-lg bg-background px-4 py-3 text-sm text-foreground placeholder:text-field-placeholder"
                 />
               </TextField>
             </section>
@@ -585,9 +597,9 @@ export function CheckoutView() {
         )}
 
         <BottomSheet
-          isOpen={showNewAddress}
-          onOpenChange={setShowNewAddress}
-          title="ثبت آدرس جدید"
+          isOpen={isAddressSheetOpen}
+          onOpenChange={handleAddressSheetOpenChange}
+          title={editingAddressId ? "ویرایش آدرس انتخاب‌شده" : "ثبت آدرس جدید"}
           description="موقعیت را روی نقشه انتخاب کنید یا نشانی دقیق تحویل را وارد نمایید."
           icon={<MapPointAddIcon size={17} />}
           size="md"
@@ -598,7 +610,7 @@ export function CheckoutView() {
               <Button
                 size="md"
                 variant="secondary"
-                onPress={() => setShowNewAddress(false)}
+                onPress={() => handleAddressSheetOpenChange(false)}
                 className="shrink-0 rounded-lg bg-foreground px-4 text-xs font-bold text-background hover:bg-foreground/90 sm:text-sm"
               >
                 بازگشت
@@ -607,16 +619,18 @@ export function CheckoutView() {
                 fullWidth
                 size="md"
                 variant="primary"
-                onPress={handleAddAddress}
+                onPress={handleSaveAddress}
                 className="rounded-lg text-xs font-bold sm:text-sm"
               >
-                ذخیره و انتخاب آدرس
+                {editingAddressId ? "به‌روزرسانی آدرس" : "ذخیره و انتخاب آدرس"}
               </Button>
             </div>
           }
         >
           <div className="space-y-3">
             <AddressMapPicker
+              key={editingAddressId ?? "new"}
+              autoResolveInitial={!editingAddressId}
               onAddressResolved={({ city, fullAddress }) => {
                 setNewCity(city);
                 setNewFullAddress(fullAddress);
@@ -656,10 +670,7 @@ export function CheckoutView() {
                   />
                 </TextField>
               </div>
-              <TextField
-                name="checkout-addr-full"
-                className="w-full space-y-1"
-              >
+              <TextField name="checkout-addr-full" className="w-full space-y-1">
                 <Label className="text-[11px] font-bold text-foreground sm:text-xs">
                   نشانی کامل پستی
                 </Label>
@@ -676,7 +687,7 @@ export function CheckoutView() {
         </BottomSheet>
       </div>
 
-      <aside className="h-fit space-y-5 rounded-3xl bg-default/60 p-6 lg:sticky lg:top-24 lg:col-span-4 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
+      <aside className="h-fit space-y-4 rounded-2xl bg-default/60 p-4 lg:sticky lg:top-24 lg:col-span-4 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
         <h2 className="text-lg font-black text-foreground">خلاصه سفارش</h2>
 
         <div className="space-y-2 text-xs">
@@ -685,7 +696,7 @@ export function CheckoutView() {
             return (
               <div
                 key={getCartLineKey(item.product.id, variant.id)}
-                className="flex items-center justify-between rounded-lg bg-background px-3 py-2"
+                className="flex items-center justify-between rounded-lg bg-background p-4"
               >
                 <span className="font-bold text-foreground">
                   {item.product.title}
@@ -706,7 +717,7 @@ export function CheckoutView() {
           })}
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex items-stretch gap-2">
           <Input
             variant="secondary"
             aria-label="کد تخفیف"
@@ -715,7 +726,7 @@ export function CheckoutView() {
             onChange={(e) =>
               updateCheckoutDraft({ discountCode: e.target.value })
             }
-            className="w-full rounded-lg bg-background px-4 text-xs text-foreground"
+            className="h-11! min-h-11! w-full rounded-lg bg-background px-4 py-0! text-xs text-foreground"
           />
           <Button
             variant="danger"
@@ -761,7 +772,7 @@ export function CheckoutView() {
             variant="primary"
             fullWidth
             onPress={handleProceedToPayment}
-            className="rounded-lg py-3 text-sm font-bold"
+            className="rounded-lg text-sm font-bold"
           >
             {isVerifyingSession
               ? "در حال بررسی نشست کاربری..."
@@ -775,7 +786,7 @@ export function CheckoutView() {
             variant="primary"
             fullWidth
             onPress={handleSubmitOrder}
-            className="rounded-lg py-3 text-sm font-bold"
+            className="rounded-lg text-sm font-bold"
           >
             {isVerifyingSession
               ? "در حال بررسی اعتبار نشست..."
